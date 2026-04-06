@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>DEEPTI</h1>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <nav id="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Hi, I'm <span>Deepti</span> 👋</h2>
+      <p>A passionate Web Developer creating modern and responsive websites.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+    <div class="hero-img">
+      <img src="profile.jpg" alt="Deepti">
+    </div>
+  </section>
+
+  <section id="about" class="about fade-in">
+    <h2>About Me</h2>
+    <p>
+      I am a passionate and dedicated web developer with a strong interest in building modern, responsive, and user-friendly websites. 
+      I enjoy turning ideas into real-world web applications using clean and efficient code. My focus is on creating visually appealing 
+      designs along with smooth user experiences.
+      
+      I have experience working with frontend technologies and continuously learning new tools and frameworks to improve my development skills. 
+      I am enthusiastic about problem-solving, exploring new technologies, and building projects that make an impact.
+    </p>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">HTML5</div>
+      <div class="card">CSS3</div>
+      <div class="card">JavaScript</div>
+      <div class="card">Responsive Design</div>
+      <div class="card">Flexbox & Grid</div>
+      <div class="card">Git & GitHub</div>
+      <div class="card">UI/UX Basics</div>
+      <div class="card">C++</div>
+    </div>
+  </section>
+
+  <section id="projects" class="fade-in">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Frontend Project</h3>
+        <p>A responsive frontend project showcasing modern UI design and smooth user experience.</p>
+        <div class="project-links">
+          <a href="https://deepti1831.github.io/frontend-project/" target="_blank">🔗 Live</a>
+          <a href="https://github.com/Deepti1831/frontend-project" target="_blank">💻 Code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact fade-in">
+    <h2>Contact</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 DEEPTI | Portfolio</p>
+  </footer>
+
+<script>
+const toggle = document.getElementById('menu-toggle');
+const nav = document.getElementById('nav');
+
+toggle.addEventListener('click', () => {
+  nav.classList.toggle('active');
+});
+
+const faders = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+});
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+
